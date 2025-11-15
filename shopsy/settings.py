@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-znet)a*r&$kb#*c#qj4i(-!y%1%87th(lkqgnm*=rqu!j!4f7v
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['siyasri.pythonanywhere.com']
 
 RAZORPAY_KEY_ID = 'rzp_test_RYVin6IWiiplvG'
 RAZORPAY_KEY_SECRET = 'RzRCf07Hgs1eV4XaYmM8VEAl'
@@ -41,8 +41,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_filters',
+    'solo',
     'shop',
-    'widget_tweaks', 
+    'widget_tweaks',
    
 ]
 
@@ -68,6 +70,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'shop.context_processors.footer_context',
             ],
         },
     },

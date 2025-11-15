@@ -6,8 +6,12 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import authenticate, login as auth_login
 from django.conf import settings
 from django.views.decorators.csrf import csrf_exempt
-
-
+from django.shortcuts import render, get_object_or_404
+from .models import Product, Category
+from django.db.models import Q 
+from django.shortcuts import render
+from .models import Product, Category
+from .filters import ProductFilter
 from .forms import SignUpForm, OrderCreateForm
 from .models import Product, Category, Order, OrderItem
 from .cart import Cart
@@ -201,3 +205,56 @@ def order_success(request, order_id):
     order = get_object_or_404(Order, id=order_id)
     return render(request, 'shop/order_success.html', {'order': order})
 
+def product_list(request, category_slug=None):
+    category = None
+    categories = Category.objects.all()
+    products = Product.objects.filter(stock__gt=0) # Start with all available products
+
+    # --- Search functionality ---
+    query = request.GET.get('q')
+    if query:
+        # Use Q objects to search multiple fields (title and description)
+        products = products.filter(
+            Q(title__icontains=query) | Q(description__icontains=query)
+        ).distinct()
+    # ---------------------------
+
+    # --- Category filter (existing logic) ---
+    if category_slug:
+        category = get_object_or_404(Category, slug=category_slug)
+        products = products.filter(category=category)
+    # ----------------------------------------
+
+    context = {
+        'category': category,
+        'categories': categories,
+        'products': products
+    }
+    return render(request, 'shop/product_list.html', context)
+
+ # Import your filter class
+
+def product_list(request, category_slug=None):
+    category = None
+    categories = Category.objects.all()
+    products = Product.objects.filter(stock__gt=0)
+    
+    # Pass the products to the filter class and the request GET parameters
+    product_filter = ProductFilter(request.GET, queryset=products)
+    # The filtered data is available via the .qs property
+    products = product_filter.qs
+
+    context = {
+        'category': category,
+        'categories': categories,
+        'products': products,
+        'filter': product_filter, # Pass the filter object to the template
+    }
+    return render(request, 'shop/product_list.html', context)
+
+from django.shortcuts import get_object_or_404, render
+from .models import LegalPage
+
+def legal_page_detail_view(request, slug):
+    page = get_object_or_404(LegalPage, slug=slug)
+    return render(request, 'legal_page_detail.html', {'page': page})

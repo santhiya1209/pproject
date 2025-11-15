@@ -3,11 +3,38 @@
 
 {% block content %}
 <!-- Full width landing banner -->
+ <style>
+    /* Add a class to the image container for positioning context */
+.banner-container {
+    position: relative; /* Essential for positioning text absolutely within it */
+}
+
+/* Style for the text overlay */
+.banner-text {
+    position: absolute; /* Position the text over the image */
+    top: 50%; /* Center vertically */
+    left: 50%; /* Center horizontally */
+    transform: translate(-50%, -50%); /* Precise centering using transform */
+    color: white; /* Make text readable over the banner */
+    text-shadow: 2px 2px 4px #000000; /* Add a shadow for better visibility */
+    font-size: 3rem; /* Large font size for impact (adjust as needed) */
+    font-weight: bold;
+    /* Ensure the text is above the image */
+    z-index: 10; 
+}
+
+/* Optional: Add some padding to the main content area */
+.main-content {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+ </style>
 <div class="container-fluid p-0">
-    <img src="{% static 'css/images/banner.jpg' %}" class="img-fluid w-100" alt="E-Shop Banner">
+    <img src="{% static 'css/images/ban1.jpeg' %}" class="img-fluid w-100" alt="E-Shop Banner">
 </div>
 <div class="container text-center my-5">
-    <h1>Welcome to Fruit Shop</h1>
+    <h1>Welcome to Trendy Tints</h1>
     <p>Discover amazing products and shop online with ease.</p>
 </div>
 {% endblock %}

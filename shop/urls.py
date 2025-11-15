@@ -1,5 +1,7 @@
 from django.urls import path
 from . import views
+from django.urls import path
+from .views import legal_page_detail_view
 
 app_name = 'shop'
 
@@ -23,4 +25,5 @@ urlpatterns = [
 
     # Product detail last
     path('<slug:slug>/', views.product_detail, name='product_detail'),
+    path('legal/<slug:slug>/', legal_page_detail_view, name='legal_page_detail')
 ]

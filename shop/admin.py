@@ -20,3 +20,9 @@ class OrderAdmin(admin.ModelAdmin):
 @admin.register(OrderItem)
 class OrderItemAdmin(admin.ModelAdmin):
     list_display = ('order', 'product', 'price', 'quantity')
+
+from django.contrib import admin
+from .models import FooterSettings, LegalPage
+
+admin.site.register(FooterSettings)
+admin.site.register(LegalPage)

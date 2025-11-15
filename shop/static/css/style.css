@@ -1,163 +1,77 @@
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
+/* General Body Styling */
 body {
-    font-family: 'Poppins', Arial, sans-serif;
-    background: #fefefe;
-    color: #333;
-    line-height: 1.6;
-}
-
-/* Header */
-header {
-    background: linear-gradient(to right, black, gray);
-    color: black;
-    padding: 15px 50px;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-header h1 a {
-    color: #fff;
-    text-decoration: none;
-    font-size: 28px;
-    font-weight: 700;
-}
-
-header nav a {
-    color: #fff;
-    margin-left: 20px;
-    text-decoration: none;
-    font-weight: 500;
-    transition: 0.3s;
-}
-
-header nav a:hover {
-    color: blanchedalmond;
-}
-
-/* Main content */
 main {
-    padding: 40px 50px;
+    flex: 1; /* Ensures main content takes up remaining vertical space */
+    padding-top: 20px;
+    padding-bottom: 20px;
 }
 
-/* Product grid */
-.products {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 25px;
+/* Navbar Styling */
+.navbar-brand {
+    color: #333 !important;
 }
 
-.product {
-    background: lightgray;
-    border-radius: 12px;
-    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-    overflow: hidden;
-    transition: transform 0.3s, box-shadow 0.3s;
-    text-align: center;
+.navbar-nav .nav-link {
+    color: #555 !important;
+    transition: color 0.3s ease;
 }
 
-.product:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+.navbar-nav .nav-link:hover {
+    color: #000 !important;
 }
 
-.product img {
-    width: 500px;
-    height: auto;
-    object-fit: cover;
+/* Cart badge styling */
+.nav-item .badge {
+    font-size: 0.75em;
+    padding: 0.35em 0.65em;
 }
 
-.product h3 {
-    font-size: 18px;
-    margin: 15px 0 5px 0;
-    color: lightcyan;
-}
-
-.product p {
-    font-size: 16px;
-    font-weight: 600;
-    color: #6a11cb;
-    margin-bottom: 15px;
-}
-
-/* Footer */
+/* Footer Styling */
 footer {
-    text-align: center;
-    padding: 20px;
-    background: black;
-    color: white;
-    margin-top: 50px;
+    background-color: #f8f9fa; /* Bootstrap bg-light color */
+    color: #6c757d; /* Bootstrap text-secondary color */
+    padding: 20px 0;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    header nav a {
-        margin-left: 0;
-        margin-top: 10px;
-    }
-}
-.product-detail {
-    text-align: center;
-    margin: 30px auto;
-    max-width: 500px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    padding: 20px;
-    background: #f9f9f9;
+footer p {
+    margin-bottom: 5px;
 }
 
-.product-detail img {
-    border-radius: 8px;
-    width:300px;
-    height:100px;
-    margin-bottom: 15px;
-}
-
-.product-detail .btn {
-    display: inline-block;
-    padding: 10px 20px;
-    background: #007bff;
-    color: white;
+footer nav a {
+    color: #007bff; /* Bootstrap primary color */
     text-decoration: none;
-    border-radius: 5px;
 }
 
-.product-detail .btn:hover {
-    background: #0056b3;
+footer nav a:hover {
+    text-decoration: underline;
 }
-.product-card {
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    background: #fff;
+/* Add a class to the image container for positioning context */
+.banner-container {
+    position: relative; /* Essential for positioning text absolutely within it */
 }
-.product-image img {
-    width: 100%;
-    border-radius: 10px;
-    transition: transform 0.3s;
+
+/* Style for the text overlay */
+.banner-text {
+    position: absolute; /* Position the text over the image */
+    top: 50%; /* Center vertically */
+    left: 50%; /* Center horizontally */
+    transform: translate(-50%, -50%); /* Precise centering using transform */
+    color: white; /* Make text readable over the banner */
+    text-shadow: 2px 2px 4px #000000; /* Add a shadow for better visibility */
+    font-size: 3rem; /* Large font size for impact (adjust as needed) */
+    font-weight: bold;
+    /* Ensure the text is above the image */
+    z-index: 10; 
 }
-.product-image img:hover {
-    transform: scale(1.05);
-}
-.add-cart-btn {
-    background: linear-gradient(to right, #ff7f50, #ff4500);
-    border: none;
-    padding: 12px 25px;
-    font-size: 1.1rem;
-    transition: all 0.3s;
-}
-.add-cart-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+
+/* Optional: Add some padding to the main content area */
+.main-content {
+    padding-top: 20px;
+    padding-bottom: 20px;
 }

@@ -65,4 +65,27 @@ class OrderItem(models.Model):
     def get_cost(self):
         return self.price * self.quantity
 
+from django.db import models
+from solo.models import SingletonModel
+
+class FooterSettings(SingletonModel):
+    logo = models.ImageField(upload_to='footer_logos/', blank=True, null=True)
+    contact_email = models.EmailField(max_length=254, blank=True)
+    contact_phone = models.CharField(max_length=20, blank=True)
+    # Add other fields like social media links, etc.
+    
+    class Meta:
+        verbose_name = "Footer Settings"
+        
+    def __str__(self):
+        return "Footer Settings"
+
+# You might also want models for "Terms and Conditions" and "Privacy Policy" pages
+class LegalPage(models.Model):
+    title = models.CharField(max_length=100)
+    slug = models.SlugField(unique=True)
+    content = models.TextField()
+
+    def __str__(self):
+        return self.title
 
