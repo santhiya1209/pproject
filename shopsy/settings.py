@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-znet)a*r&$kb#*c#qj4i(-!y%1%87th(lkqgnm*=rqu!j!4f7v
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['siyasri.pythonanywhere.com']
+ALLOWED_HOSTS = []
 
 RAZORPAY_KEY_ID = 'rzp_test_RYVin6IWiiplvG'
 RAZORPAY_KEY_SECRET = 'RzRCf07Hgs1eV4XaYmM8VEAl'
